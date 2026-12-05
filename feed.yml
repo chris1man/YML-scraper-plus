@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<yml_catalog date="2026-12-05 13:44">
+<yml_catalog date="2026-12-05 23:06">
   <shop>
     <name>My Shop</name>
     <company>My Company</company>
@@ -13,6 +13,15 @@
     </categories>
     <offers>
       <offer id="1" available="true">
+        <name>Роза Эквадор пачками</name>
+        <price>120</price>
+        <url>https://maki-tomsk.ru/cvety-ru/roza-optom/</url>
+        <categoryId>1</categoryId>
+        <picture>https://maki-tomsk.ru/images/detailed/32/IMG_9472.webp</picture>
+        <picture>https://maki-tomsk.ru/images/detailed/32/IMG_9471.webp</picture>
+        <picture>https://maki-tomsk.ru/images/detailed/32/IMG_9470.webp</picture>
+      </offer>
+      <offer id="2" available="true">
         <name>Букет из кустовых хризантем с аспарагусом</name>
         <price>1960</price>
         <url>https://maki-tomsk.ru/cvety/buket-iz-kustovyh-hrizantem/buket-iz-kustovyh-hrizantem-s-asparagusom/</url>
@@ -25,7 +34,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_8337.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_8340_0nz0-4l.jpg</picture>
       </offer>
-      <offer id="2" available="true">
+      <offer id="3" available="true">
         <name>Композиция-комплимент</name>
         <price>2500</price>
         <url>https://maki-tomsk.ru/kompozicii/cvety-v-sumochkah/kompoziciya-kompliment/</url>
@@ -33,7 +42,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7565_5cza-3j.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7562_j37n-bp.jpg</picture>
       </offer>
-      <offer id="3" available="true">
+      <offer id="4" available="true">
         <name>Сборная композиция в сумочке &quot;Уютный шарм&quot;</name>
         <price>2500</price>
         <url>https://maki-tomsk.ru/kompozicii/cvety-v-sumochkah/sbornaya-kompoziciya-v-sumochke-uyutnyy-sharm/</url>
@@ -52,7 +61,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7560.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7564.jpg</picture>
       </offer>
-      <offer id="4" available="true">
+      <offer id="5" available="true">
         <name>Сборная композиция в сумочке &quot;Нежный мотив&quot;</name>
         <price>2500</price>
         <url>https://maki-tomsk.ru/kompozicii/cvety-v-sumochkah/sbornaya-kompoziciya-v-sumochke-nezhnyy-motiv/</url>
@@ -71,21 +80,21 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7566.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7569.jpg</picture>
       </offer>
-      <offer id="5" available="true">
+      <offer id="6" available="true">
         <name>Открытка &quot;Маме&quot;</name>
         <price>40</price>
         <url>https://maki-tomsk.ru/otkrytki/otkrytka-mame-ru/</url>
         <categoryId>1</categoryId>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/2_j7uz-2f.png</picture>
       </offer>
-      <offer id="6" available="true">
+      <offer id="7" available="true">
         <name>Открытка &quot;Маме&quot;</name>
         <price>40</price>
         <url>https://maki-tomsk.ru/otkrytki/otkrytka-mame/</url>
         <categoryId>1</categoryId>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/1_5p1c-pe.png</picture>
       </offer>
-      <offer id="7" available="true">
+      <offer id="8" available="true">
         <name>Букет из 51 розы Be sweet 70 см</name>
         <price>14790</price>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-51-rozy-be-sweet-70-sm/</url>
@@ -95,18 +104,6 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_9807.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_9798.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_9796.jpg</picture>
-      </offer>
-      <offer id="8" available="true">
-        <name>Букет из 15 пионовидных роз Princess Crown в оформлении</name>
-        <price>4000</price>
-        <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-15-pionovidnyh-roz-princess-crown-v-oformlenii/</url>
-        <categoryId>1</categoryId>
-        <description>15 пионовидных роз АКЦИЯ — 1 шт.
-Оформление №11 — 1 шт.</description>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_6881.jpg</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_6883.jpg</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_6880.jpg</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_6886.jpg</picture>
       </offer>
       <offer id="9" available="true">
         <name>Сборный букет &quot;Рубиновый сонет&quot;</name>
