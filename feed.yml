@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<yml_catalog date="2026-12-09 07:19">
+<yml_catalog date="2026-12-09 18:43">
   <shop>
     <name>My Shop</name>
     <company>My Company</company>
@@ -13,6 +13,26 @@
     </categories>
     <offers>
       <offer id="1" available="true">
+        <name>Охапка нобилиса</name>
+        <price>3550</price>
+        <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nobilisa-ru/</url>
+        <categoryId>1</categoryId>
+        <description>Охапка из 5 веток нобилиса — 1 шт.</description>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_1593.JPG</picture>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_1595.JPG</picture>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_1576.JPG</picture>
+      </offer>
+      <offer id="2" available="true">
+        <name>Охапка нобилиса</name>
+        <price>1550</price>
+        <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nobilisa/</url>
+        <categoryId>1</categoryId>
+        <description>Охапка из 3 веток нобилиса — 1 шт.</description>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_1587.JPG</picture>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_1591.JPG</picture>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_1590.JPG</picture>
+      </offer>
+      <offer id="3" available="true">
         <name>Роза Эквадор пачками</name>
         <price>120</price>
         <url>https://maki-tomsk.ru/cvety-ru/roza-optom/</url>
@@ -21,7 +41,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_9471.webp</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_9470.webp</picture>
       </offer>
-      <offer id="2" available="true">
+      <offer id="4" available="true">
         <name>Букет из кустовых хризантем с аспарагусом</name>
         <price>1960</price>
         <url>https://maki-tomsk.ru/cvety/buket-iz-kustovyh-hrizantem/buket-iz-kustovyh-hrizantem-s-asparagusom/</url>
@@ -34,7 +54,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_8337.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_8340_0nz0-4l.jpg</picture>
       </offer>
-      <offer id="3" available="true">
+      <offer id="5" available="true">
         <name>Композиция-комплимент</name>
         <price>2500</price>
         <url>https://maki-tomsk.ru/kompozicii/cvety-v-sumochkah/kompoziciya-kompliment/</url>
@@ -42,7 +62,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7565_5cza-3j.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7562_j37n-bp.jpg</picture>
       </offer>
-      <offer id="4" available="true">
+      <offer id="6" available="true">
         <name>Сборная композиция в сумочке &quot;Уютный шарм&quot;</name>
         <price>2500</price>
         <url>https://maki-tomsk.ru/kompozicii/cvety-v-sumochkah/sbornaya-kompoziciya-v-sumochke-uyutnyy-sharm/</url>
@@ -61,7 +81,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7560.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7564.jpg</picture>
       </offer>
-      <offer id="5" available="true">
+      <offer id="7" available="true">
         <name>Сборная композиция в сумочке &quot;Нежный мотив&quot;</name>
         <price>2500</price>
         <url>https://maki-tomsk.ru/kompozicii/cvety-v-sumochkah/sbornaya-kompoziciya-v-sumochke-nezhnyy-motiv/</url>
@@ -80,32 +100,24 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7566.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7569.jpg</picture>
       </offer>
-      <offer id="6" available="true">
+      <offer id="8" available="true">
         <name>Открытка &quot;Маме&quot;</name>
         <price>40</price>
         <url>https://maki-tomsk.ru/otkrytki/otkrytka-mame-ru/</url>
         <categoryId>1</categoryId>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/2_j7uz-2f.png</picture>
       </offer>
-      <offer id="7" available="true">
-        <name>Открытка &quot;Маме&quot;</name>
-        <price>40</price>
-        <url>https://maki-tomsk.ru/otkrytki/otkrytka-mame/</url>
-        <categoryId>1</categoryId>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/1_5p1c-pe.png</picture>
-      </offer>
-      <offer id="8" available="true">
-        <name>Букет из 51 розы Be sweet 70 см</name>
-        <price>14790</price>
-        <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-51-rozy-be-sweet-70-sm/</url>
-        <categoryId>1</categoryId>
-        <description>51 классическая роза 70 см. АКЦИЯ — 1 шт.</description>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_9801.jpg</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_9807.jpg</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_9798.jpg</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_9796.jpg</picture>
-      </offer>
       <offer id="9" available="true">
+        <name>Охапка альстромерий Concorde</name>
+        <price>2550</price>
+        <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-alstromeriy-concorde-ru/</url>
+        <categoryId>2</categoryId>
+        <description>Охапка из 15 альстромерий — 1 шт.</description>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_4804.JPG</picture>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_4827.JPG</picture>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_4805.JPG</picture>
+      </offer>
+      <offer id="10" available="true">
         <name>Охапка нутана</name>
         <price>2750</price>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nutana/</url>
@@ -115,7 +127,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6781.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6780.jpg</picture>
       </offer>
-      <offer id="10" available="true">
+      <offer id="11" available="true">
         <name>Охапка нежно-розовых ранункулюсов</name>
         <price>3650</price>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nezhno-rozovyh-ranunkulyusov/</url>
@@ -125,7 +137,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/29/IMG_2635.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/29/IMG_2634.jpg</picture>
       </offer>
-      <offer id="11" available="true">
+      <offer id="12" available="true">
         <name>Охапка кустовых роз Fireworks</name>
         <price>2050</price>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-kustovyh-roz-fireworks/</url>
@@ -135,7 +147,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_0784.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_0783.jpg</picture>
       </offer>
-      <offer id="12" available="true">
+      <offer id="13" available="true">
         <name>Охапка кустовых хризантем Santini</name>
         <price>2950</price>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-kustovyh-hrizantem-santini-ru-4/</url>
@@ -144,16 +156,6 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6801.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6803.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6802.jpg</picture>
-      </offer>
-      <offer id="13" available="true">
-        <name>Охапка кустовых роз Misty Bubbles</name>
-        <price>5550</price>
-        <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-kustovyh-roz-misty-bubbles-ru/</url>
-        <categoryId>2</categoryId>
-        <description>Охапка из 15 кустовых роз — 1 шт.</description>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_5694_kb4g-qn.JPG</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_5696_qctf-ks.JPG</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_5695_lwk9-t3.JPG</picture>
       </offer>
     </offers>
   </shop>
