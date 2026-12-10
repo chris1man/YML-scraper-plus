@@ -47,7 +47,8 @@
         async function loadStats() {
             const feeds = [
                 { url: 'feed.yml', title: 'Фид с /yml/' },
-                { url: 'feed-main.yml', title: 'Фид с главной страницы' }
+                { url: 'feed-main.yml', title: 'Фид с главной страницы (YML)' },
+                { url: 'feed-main.xml', title: 'Фид с главной страницы (XML для Директа)' }
             ];
             const stats = await Promise.all(feeds.map(f => loadFeedStats(f.url)));
             const container = document.getElementById('stats');

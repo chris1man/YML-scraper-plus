@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<yml_catalog date="2026-12-10 20:26">
+<yml_catalog date="2026-12-10 20:44">
   <shop>
     <name>MAKI</name>
     <company>Цветочный салон</company>
@@ -15,6 +15,7 @@
       <offer id="1" available="true">
         <name>Охапка нобилиса</name>
         <price>3550</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nobilisa-ru/</url>
         <categoryId>1</categoryId>
         <description>Охапка из 5 веток нобилиса — 1 шт.</description>
@@ -25,6 +26,7 @@
       <offer id="2" available="true">
         <name>Охапка нобилиса</name>
         <price>1550</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nobilisa/</url>
         <categoryId>1</categoryId>
         <description>Охапка из 3 веток нобилиса — 1 шт.</description>
@@ -35,6 +37,7 @@
       <offer id="3" available="true">
         <name>Роза Эквадор пачками</name>
         <price>120</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ru/roza-optom/</url>
         <categoryId>1</categoryId>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_9472.webp</picture>
@@ -44,6 +47,7 @@
       <offer id="4" available="true">
         <name>Букет из кустовых хризантем с аспарагусом</name>
         <price>1960</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/buket-iz-kustovyh-hrizantem/buket-iz-kustovyh-hrizantem-s-asparagusom/</url>
         <categoryId>1</categoryId>
         <description>Хризантема кустовая — 3 шт.
@@ -57,6 +61,7 @@
       <offer id="5" available="true">
         <name>Композиция-комплимент</name>
         <price>2500</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/kompozicii/cvety-v-sumochkah/kompoziciya-kompliment/</url>
         <categoryId>1</categoryId>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_7565_5cza-3j.jpg</picture>
@@ -65,6 +70,7 @@
       <offer id="6" available="true">
         <name>Сборная композиция в сумочке &quot;Уютный шарм&quot;</name>
         <price>2500</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/kompozicii/cvety-v-sumochkah/sbornaya-kompoziciya-v-sumochke-uyutnyy-sharm/</url>
         <categoryId>1</categoryId>
         <description>Гербера мини — 1 шт.
@@ -84,6 +90,7 @@
       <offer id="7" available="true">
         <name>Сборная композиция в сумочке &quot;Нежный мотив&quot;</name>
         <price>2500</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/kompozicii/cvety-v-sumochkah/sbornaya-kompoziciya-v-sumochke-nezhnyy-motiv/</url>
         <categoryId>1</categoryId>
         <description>Роза классическая — 1 шт.
@@ -103,6 +110,7 @@
       <offer id="8" available="true">
         <name>Открытка &quot;Маме&quot;</name>
         <price>40</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/otkrytki/otkrytka-mame-ru/</url>
         <categoryId>1</categoryId>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/2_j7uz-2f.png</picture>
@@ -110,6 +118,7 @@
       <offer id="9" available="true">
         <name>Охапка альстромерий Concorde</name>
         <price>2550</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-alstromeriy-concorde-ru/</url>
         <categoryId>2</categoryId>
         <description>Охапка из 15 альстромерий — 1 шт.</description>
@@ -120,6 +129,7 @@
       <offer id="10" available="true">
         <name>Охапка нутана</name>
         <price>2750</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nutana/</url>
         <categoryId>2</categoryId>
         <description>Охапка из 5 нутанов — 1 шт.</description>
@@ -130,6 +140,7 @@
       <offer id="11" available="true">
         <name>Охапка нежно-розовых ранункулюсов</name>
         <price>3650</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nezhno-rozovyh-ranunkulyusov/</url>
         <categoryId>2</categoryId>
         <description>Охапка из 7 ранункулюсов — 1 шт.</description>
@@ -140,6 +151,7 @@
       <offer id="12" available="true">
         <name>Охапка кустовых роз Fireworks</name>
         <price>2050</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-kustovyh-roz-fireworks/</url>
         <categoryId>2</categoryId>
         <description>Охапка из 5 кустовых роз — 1 шт.</description>
@@ -150,6 +162,7 @@
       <offer id="13" available="true">
         <name>Охапка кустовых хризантем Santini</name>
         <price>2950</price>
+        <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-kustovyh-hrizantem-santini-ru-4/</url>
         <categoryId>2</categoryId>
         <description>Охапка из 15 кустовых хризантем Santini — 1 шт.</description>
