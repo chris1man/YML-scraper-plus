@@ -42,12 +42,20 @@ python scraper.py             # создаёт feed.yml, feed-main.yml, feed-mai
 | `OUTPUT_FEED_HOMEPAGE` | `feed-main.yml` | имя фида с главной |
 | `SHOP_NAME`, `SHOP_COMPANY`, `SHOP_URL` | `MAKI`, `Цветочный салон`, `https://maki-tomsk.ru` | метаданные `<shop>`; прописаны в workflow и `.env.example` |
 | `CURRENCY_ID` | `RUR` | валюта в `<currencies>` и в каждом `<offer><currencyId>` |
+| `POPULAR_SORT_QUERY` | `?sort_by=popularity&sort_order=desc` | сортировка страниц коллекций при выборе фото |
+| `COLLECTION_MAX_PAGES` | `30` | ограничение на число страниц при сборе товаров коллекции |
 | `OFFER_ID_LENGTH` | `12` | длина стабильного id оффера из URL (a-z0-9, только для фида с главной) |
 | `SELECTOR_PRODUCT_LINKS`, `SELECTOR_NEXT_PAGE` | `li.item a`, `a.ty-pagination__next` | ссылки/пагинация на странице `/yml/` |
 | `SELECTOR_HOME_SECTIONS`, `SELECTOR_HOME_TITLE`, `SELECTOR_HOME_PRODUCT_LINKS` | `.ty-mainbox-simple-container`, `.ty-mainbox-simple-title`, `a.product-title` | секции и товары на главной |
 | `SELECTOR_TITLE`, `SELECTOR_PRICE`, `SELECTOR_DESCRIPTION`, `SELECTOR_IMAGES` | селекторы CS-Cart | парсинг страницы товара (цены, состав, фото) |
 
 Товары, встречающиеся в нескольких секциях главной, попадают только в первую секцию. В фиде с главной `id` оффера — стабильный хэш от URL (не съезжает при смене порядка), в `feed.yml` сохранены прежние порядковые id. У всех офферов обоих фидов есть `<currencyId>`.
+
+### Коллекции (только в фиде с главной)
+
+После `<offers>` добавляется блок `<collections>` с четырьмя коллекциями: `hits`, `ohapki`, `rozy`, `sbornye` (url/name/description заданы в `config.py`). `<picture>` берётся динамически — это первое фото первого товара страницы коллекции с сортировкой «По популярности».
+
+Тег `<collectionId>` добавляется только к тем офферам, которые реально есть на страницах коллекции; один оффер может принадлежать нескольким коллекциям. Остальные товары остаются в фиде только со своим `<categoryId>` и участвуют в обычных показах — это допустимо по YML.
 
 ## Структура
 

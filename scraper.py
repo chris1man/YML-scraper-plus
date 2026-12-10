@@ -13,6 +13,7 @@ load_dotenv()  # Загружаем переменные из .env файла
 
 from config import (
     CATEGORY_URL, SHOP_NAME, SHOP_COMPANY, SHOP_URL, CURRENCY_ID, OFFER_ID_LENGTH,
+    COLLECTIONS, POPULAR_SORT_QUERY, COLLECTION_MAX_PAGES,
     HOMEPAGE_URL, OUTPUT_FEED_YML, OUTPUT_FEED_HOMEPAGE,
     USER_AGENT, SITEMAP_URL,
     SELECTOR_PRODUCT_LINKS, SELECTOR_NEXT_PAGE,
@@ -26,7 +27,7 @@ import xml.etree.ElementTree as ET
 from xml.dom import minidom
 import time
 import html
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 # Настройка логирования
@@ -390,6 +391,81 @@ def make_offer_id(url: str) -> str:
     return hashlib.sha1(url.encode('utf-8')).hexdigest()[:OFFER_ID_LENGTH]
 
 
+def normalize_product_url(url: str) -> str:
+    """Приводит URL товара к виду для сравнения: без query и слэша на конце."""
+    return url.split('?', 1)[0].rstrip('/')
+
+
+def get_collection_picture(collection_url: str) -> Tuple[Optional[str], set]:
+    """
+    Возвращает фото первого популярного товара и множество URL всех товаров коллекции.
+    Сортировка «По популярности»: sort_by=popularity&sort_order=desc.
+    """
+    page_url = collection_url + POPULAR_SORT_QUERY
+    members = set()
+    first_product_url = None
+
+    for _ in range(COLLECTION_MAX_PAGES):
+        page_html = make_request(page_url)
+        if not page_html:
+            break
+        soup = BeautifulSoup(page_html, 'html.parser')
+
+        for link in soup.select('a.product-title[href]'):
+            product_url = urljoin(page_url, link['href'])
+            members.add(normalize_product_url(product_url))
+            if first_product_url is None:
+                first_product_url = product_url
+
+        next_link = soup.select_one('a.ty-pagination__next')
+        if not next_link or not next_link.get('href'):
+            break
+        page_url = urljoin(page_url, next_link['href'])
+        time.sleep(0.3)
+
+    picture = None
+    if first_product_url:
+        product_html = make_request(first_product_url)
+        if product_html:
+            product_soup = BeautifulSoup(product_html, 'html.parser')
+            img = product_soup.select_one(SELECTORS["images"])
+            href = None
+            if img:
+                href = img.get('href') or img.get('src') or img.get('data-src')
+            if not href:
+                fallback = product_soup.select_one('a[href*="/detailed/"]')
+                href = fallback.get('href') if fallback else None
+            if href:
+                picture = urljoin(first_product_url, href)
+
+    return picture, members
+
+
+def build_collections() -> Tuple[List[Dict], Dict[str, List[str]]]:
+    """Готовит блок <collections> и карту URL товара → список id коллекций."""
+    collections: List[Dict] = []
+    collection_ids: Dict[str, List[str]] = {}
+
+    for cfg in COLLECTIONS:
+        picture, members = get_collection_picture(cfg["url"])
+        if not picture:
+            logger.error(f"Не найдено фото для коллекции '{cfg['id']}' — коллекция пропущена")
+            continue
+
+        collections.append({
+            "id": cfg["id"],
+            "url": cfg["url"],
+            "name": cfg["name"],
+            "description": cfg["description"],
+            "picture": picture,
+        })
+        for product_url in members:
+            collection_ids.setdefault(product_url, []).append(cfg["id"])
+        logger.info(f"Коллекция '{cfg['id']}': товаров {len(members)}, фото {picture}")
+
+    return collections, collection_ids
+
+
 def get_products_from_homepage(homepage_url: str) -> Dict[str, List[str]]:
     """
     Собирает ссылки на товары по секциям главной страницы CS-Cart.
@@ -592,12 +668,16 @@ def parse_product(url: str) -> Optional[Dict]:
 
 
 def build_yml(products_by_category: Dict[str, List[Dict]], output_file: str = "feed.yml",
-              write_xml_copy: bool = False, stable_ids: bool = False):
+              write_xml_copy: bool = False, stable_ids: bool = False,
+              collections: Optional[List[Dict]] = None,
+              collection_ids: Optional[Dict[str, List[str]]] = None):
     """
     Формирует YML файл в формате Яндекс.Маркета.
     products_by_category: {имя_категории: [список_товаров]}
     write_xml_copy — дополнительно записать .xml-копию без BOM (для Директа);
-    stable_ids — id офферов из URL вместо порядковых номеров.
+    stable_ids — id офферов из URL вместо порядковых номеров;
+    collections — блок <collections> (только для фида с главной);
+    collection_ids — карта URL товара → список id коллекций.
     """
     logger.info("Формирование YML файла...")
 
@@ -660,6 +740,10 @@ def build_yml(products_by_category: Dict[str, List[Dict]], output_file: str = "f
             # Категория
             ET.SubElement(offer, "categoryId").text = str(cat_id_map[cat_name])
 
+            # Коллекции (необязательный тег: товар без привязки остаётся в категории)
+            for cid in (collection_ids or {}).get(normalize_product_url(product["url"]), []):
+                ET.SubElement(offer, "collectionId").text = cid
+
             # Описание
             if product.get("description"):
                 ET.SubElement(offer, "description").text = html.unescape(product["description"])
@@ -674,6 +758,18 @@ def build_yml(products_by_category: Dict[str, List[Dict]], output_file: str = "f
                     ET.SubElement(offer, "picture").text = img_url
 
             offer_id += 1
+
+    # Коллекции объявляем после всех офферов
+    if collections:
+        collections_elem = ET.SubElement(shop, "collections")
+        for collection in collections:
+            collection_elem = ET.SubElement(collections_elem, "collection")
+            collection_elem.set("id", collection["id"])
+            ET.SubElement(collection_elem, "url").text = collection["url"]
+            if collection.get("picture"):
+                ET.SubElement(collection_elem, "picture").text = collection["picture"]
+            ET.SubElement(collection_elem, "name").text = collection["name"]
+            ET.SubElement(collection_elem, "description").text = collection["description"]
 
     # Преобразуем в bytes с красивым форматированием
     xml_str = ET.tostring(yml_catalog, encoding='unicode')  # Используем unicode вместо utf-8 bytes
@@ -824,8 +920,17 @@ def main():
         if home_categories:
             home_products = collect_products(home_categories)
             if home_products:
+                collections, collection_ids = build_collections()
+                linked = sum(
+                    1
+                    for products in home_products.values()
+                    for product in products
+                    if normalize_product_url(product["url"]) in collection_ids
+                )
                 build_yml(home_products, OUTPUT_FEED_HOMEPAGE,
-                          write_xml_copy=True, stable_ids=True)
+                          write_xml_copy=True, stable_ids=True,
+                          collections=collections, collection_ids=collection_ids)
+                logger.info(f"К коллекциям привязано товаров: {linked}")
                 total_home = sum(len(v) for v in home_products.values())
                 logger.info(f"Фид 2 готов: {OUTPUT_FEED_HOMEPAGE}, товаров {total_home} в {len(home_products)} категориях")
             else:

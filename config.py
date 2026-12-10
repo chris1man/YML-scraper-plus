@@ -20,6 +20,40 @@ CURRENCY_ID = os.environ.get("CURRENCY_ID", "RUR")
 # Длина стабильного id оффера, получаемого из URL (a-z0-9)
 OFFER_ID_LENGTH = int(os.environ.get("OFFER_ID_LENGTH", "12"))
 
+# ===== КОЛЛЕКЦИИ ДЛЯ ФИДА С ГЛАВНОЙ =====
+# <picture> подставляется динамически: фото первого товара при сортировке по популярности
+POPULAR_SORT_QUERY = os.environ.get(
+    "POPULAR_SORT_QUERY", "?sort_by=popularity&sort_order=desc"
+)
+COLLECTION_MAX_PAGES = int(os.environ.get("COLLECTION_MAX_PAGES", "30"))
+
+COLLECTIONS = [
+    {
+        "id": "hits",
+        "url": "https://maki-tomsk.ru/bukety-do-2000/",
+        "name": "Букеты до 2000 рублей в Томске",
+        "description": "Свежие комплименты и букеты до 2000 ₽ с бесплатной доставкой по Томску от 1500 ₽.",
+    },
+    {
+        "id": "ohapki",
+        "url": "https://maki-tomsk.ru/cvety-ohapkoy/",
+        "name": "Цветы охапкой и монобукеты в Томске",
+        "description": "Свежие монобукеты и охапки цветов с фото перед отправкой курьера.",
+    },
+    {
+        "id": "rozy",
+        "url": "https://maki-tomsk.ru/rozy/",
+        "name": "Букеты из свежих роз в Томске",
+        "description": "Монобукеты и кустовые розы в тёплой упаковке с доставкой от 2 часов.",
+    },
+    {
+        "id": "sbornye",
+        "url": "https://maki-tomsk.ru/bukety/",
+        "name": "Сборные авторские букеты в Томске",
+        "description": "Авторские сборные букеты от флористов салона MAKI с бесплатной доставкой от 1500 ₽.",
+    },
+]
+
 # ===== HTTP НАСТРОЙКИ =====
 USER_AGENT = os.environ.get(
     "USER_AGENT",
