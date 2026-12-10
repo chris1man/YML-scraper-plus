@@ -67,6 +67,12 @@ jobs:
           else
             echo "WARNING: feed-main.yml не создан — основной фид feed.yml это не затрагивает"
           fi
+          if [ -f "feed-main.xml" ]; then
+            echo "feed-main.xml создан успешно"
+            ls -la feed-main.xml
+          else
+            echo "WARNING: feed-main.xml не создан — XML для Директа будет недоступен"
+          fi
 
       - name: Загрузка artifact для Pages
         uses: actions/upload-artifact@v4
@@ -75,6 +81,7 @@ jobs:
           path: |
             feed.yml
             feed-main.yml
+            feed-main.xml
             index.html
           retention-days: 1
 
@@ -82,7 +89,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Обновление YML фида и страницы [skip ci]"
-          file_pattern: 'feed.yml feed-main.yml index.html'
+          file_pattern: 'feed.yml feed-main.yml feed-main.xml index.html'
           disable_globbing: true
           commit_user_name: "github-actions[bot]"
           commit_user_email: "github-actions[bot]@users.noreply.github.com"
@@ -127,6 +134,11 @@ jobs:
             cp feed-main.yml ./public/
             echo "feed-main.yml успешно скопирован в public/"
             ls -la feed-main.yml
+          fi
+          if [ -f "feed-main.xml" ]; then
+            cp feed-main.xml ./public/
+            echo "feed-main.xml успешно скопирован в public/"
+            ls -la feed-main.xml
           fi
           if [ -f "index.html" ]; then
             cp index.html ./public/

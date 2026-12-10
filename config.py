@@ -14,6 +14,12 @@ SHOP_NAME = os.environ.get("SHOP_NAME", "My Shop")
 SHOP_COMPANY = os.environ.get("SHOP_COMPANY", "My Company")
 SHOP_URL = os.environ.get("SHOP_URL", "")
 
+# ===== YML =====
+# Валюта офферов; должна совпадать с id в блоке <currencies>
+CURRENCY_ID = os.environ.get("CURRENCY_ID", "RUR")
+# Длина стабильного id оффера, получаемого из URL (a-z0-9)
+OFFER_ID_LENGTH = int(os.environ.get("OFFER_ID_LENGTH", "12"))
+
 # ===== HTTP НАСТРОЙКИ =====
 USER_AGENT = os.environ.get(
     "USER_AGENT",

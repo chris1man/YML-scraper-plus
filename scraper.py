@@ -3,6 +3,8 @@ YML Scraper - парсер товаров с созданием YML фида д�
 """
 
 import os
+import re
+import hashlib
 import logging
 from dotenv import load_dotenv
 from datetime import datetime, timedelta
@@ -10,7 +12,7 @@ from datetime import datetime, timedelta
 load_dotenv()  # Загружаем переменные из .env файла
 
 from config import (
-    CATEGORY_URL, SHOP_NAME, SHOP_COMPANY, SHOP_URL,
+    CATEGORY_URL, SHOP_NAME, SHOP_COMPANY, SHOP_URL, CURRENCY_ID, OFFER_ID_LENGTH,
     HOMEPAGE_URL, OUTPUT_FEED_YML, OUTPUT_FEED_HOMEPAGE,
     USER_AGENT, SITEMAP_URL,
     SELECTOR_PRODUCT_LINKS, SELECTOR_NEXT_PAGE,
@@ -51,6 +53,14 @@ HOME_SELECTORS = {
     "sections": SELECTOR_HOME_SECTIONS,
     "title": SELECTOR_HOME_TITLE,
     "product_links": SELECTOR_HOME_PRODUCT_LINKS,
+}
+
+# Поисковые названия вместо КАПС, эмодзи и слова «АКЦИЯ» в заголовках секций
+HOME_CATEGORY_ALIASES = {
+    "ПРЕДЛОЖЕНИЕ НЕДЕЛИ ОТ MAKI❤️": "Предложение недели",
+    "ОХАПКИ ОТ MAKI": "Охапки",
+    "ГОРЯЧАЯ АКЦИЯ НА РОЗУ": "Букеты из роз",
+    "MAKI-ВИТРИНА": "Букеты",
 }
 
 
@@ -358,6 +368,28 @@ def get_products_with_categories(category_url: str) -> Dict[str, List[str]]:
     return categories
 
 
+def normalize_category_name(name: str) -> str:
+    """
+    Приводит заголовок секции к поисковому названию категории:
+    без КАПС, эмодзи и слов «АКЦИЯ»/«MAKI».
+    """
+    if name in HOME_CATEGORY_ALIASES:
+        return HOME_CATEGORY_ALIASES[name]
+
+    text = re.sub(r"[^\w\s-]", " ", name, flags=re.UNICODE)
+    text = re.sub(
+        r"\b(ГОРЯЧАЯ|ГОРЯЧИЕ|АКЦИЯ|АКЦИИ|АКЦИОННАЯ|ОТ|MAKI)\b",
+        " ", text, flags=re.IGNORECASE
+    )
+    text = re.sub(r"\s+", " ", text).strip()
+    return text.capitalize() if text else "Товары"
+
+
+def make_offer_id(url: str) -> str:
+    """Стабильный короткий id оффера из URL: не зависит от порядка товаров."""
+    return hashlib.sha1(url.encode('utf-8')).hexdigest()[:OFFER_ID_LENGTH]
+
+
 def get_products_from_homepage(homepage_url: str) -> Dict[str, List[str]]:
     """
     Собирает ссылки на товары по секциям главной страницы CS-Cart.
@@ -382,7 +414,8 @@ def get_products_from_homepage(homepage_url: str) -> Dict[str, List[str]]:
         title_elem = section.select_one(HOME_SELECTORS["title"])
         if not title_elem:
             continue
-        cat_name = html.unescape(title_elem.get_text(strip=True))
+        raw_name = html.unescape(title_elem.get_text(strip=True))
+        cat_name = normalize_category_name(raw_name)
         if not cat_name:
             continue
 
@@ -399,7 +432,7 @@ def get_products_from_homepage(homepage_url: str) -> Dict[str, List[str]]:
 
         if urls:
             categories[cat_name] = urls
-            logger.info(f"Секция «{cat_name}»: товаров {len(urls)}")
+            logger.info(f"Секция «{raw_name}» → «{cat_name}»: товаров {len(urls)}")
 
     total = sum(len(v) for v in categories.values())
     logger.info(f"С главной страницы получено категорий: {len(categories)}, товаров: {total}")
@@ -558,10 +591,13 @@ def parse_product(url: str) -> Optional[Dict]:
         return None
 
 
-def build_yml(products_by_category: Dict[str, List[Dict]], output_file: str = "feed.yml"):
+def build_yml(products_by_category: Dict[str, List[Dict]], output_file: str = "feed.yml",
+              write_xml_copy: bool = False, stable_ids: bool = False):
     """
     Формирует YML файл в формате Яндекс.Маркета.
     products_by_category: {имя_категории: [список_товаров]}
+    write_xml_copy — дополнительно записать .xml-копию без BOM (для Директа);
+    stable_ids — id офферов из URL вместо порядковых номеров.
     """
     logger.info("Формирование YML файла...")
 
@@ -582,7 +618,7 @@ def build_yml(products_by_category: Dict[str, List[Dict]], output_file: str = "f
     # Добавляем валюты
     currencies = ET.SubElement(shop, "currencies")
     currency = ET.SubElement(currencies, "currency")
-    currency.set("id", "RUR")
+    currency.set("id", CURRENCY_ID)
     currency.set("rate", "1")
 
     # Добавляем категории
@@ -607,15 +643,16 @@ def build_yml(products_by_category: Dict[str, List[Dict]], output_file: str = "f
                 continue
 
             offer = ET.SubElement(offers, "offer")
-            offer.set("id", str(offer_id))
+            offer.set("id", make_offer_id(product["url"]) if stable_ids else str(offer_id))
             offer.set("available", product.get("available", "true"))
 
             # Название товара
             ET.SubElement(offer, "name").text = html.unescape(product["title"])
 
-            # Цена
+            # Цена и валюта (currencyId обязателен в каждом offer)
             if product.get("price"):
                 ET.SubElement(offer, "price").text = product["price"]
+            ET.SubElement(offer, "currencyId").text = CURRENCY_ID
 
             # Ссылка на товар
             ET.SubElement(offer, "url").text = product["url"]
@@ -638,14 +675,20 @@ def build_yml(products_by_category: Dict[str, List[Dict]], output_file: str = "f
 
             offer_id += 1
 
-    # Преобразуем в строку с красивым форматированием
+    # Преобразуем в bytes с красивым форматированием
     xml_str = ET.tostring(yml_catalog, encoding='unicode')  # Используем unicode вместо utf-8 bytes
     dom = minidom.parseString(xml_str)
-    pretty_xml = dom.toprettyxml(indent="  ", encoding='utf-8').decode('utf-8')
+    pretty_xml = dom.toprettyxml(indent="  ", encoding='utf-8')
 
-    # Записываем в файл с BOM для правильной кодировки
-    with open(output_file, 'w', encoding='utf-8-sig') as f:
-        f.write(pretty_xml)
+    # .yml оставляем с BOM (как было), .xml — без BOM, чтобы Pages отдавал application/xml
+    with open(output_file, 'wb') as f:
+        f.write(b'\xef\xbb\xbf' + pretty_xml)
+
+    if write_xml_copy:
+        xml_file = os.path.splitext(output_file)[0] + '.xml'
+        with open(xml_file, 'wb') as f:
+            f.write(pretty_xml)
+        logger.info(f"XML-копия сохранена: {xml_file}")
 
     logger.info(f"YML файл сохранен: {output_file}")
 
@@ -703,7 +746,8 @@ def generate_index_html(output_file: str = "index.html"):
         async function loadStats() {
             const feeds = [
                 { url: 'feed.yml', title: 'Фид с /yml/' },
-                { url: 'feed-main.yml', title: 'Фид с главной страницы' }
+                { url: 'feed-main.yml', title: 'Фид с главной страницы (YML)' },
+                { url: 'feed-main.xml', title: 'Фид с главной страницы (XML для Директа)' }
             ];
             const stats = await Promise.all(feeds.map(f => loadFeedStats(f.url)));
             const container = document.getElementById('stats');
@@ -780,7 +824,8 @@ def main():
         if home_categories:
             home_products = collect_products(home_categories)
             if home_products:
-                build_yml(home_products, OUTPUT_FEED_HOMEPAGE)
+                build_yml(home_products, OUTPUT_FEED_HOMEPAGE,
+                          write_xml_copy=True, stable_ids=True)
                 total_home = sum(len(v) for v in home_products.values())
                 logger.info(f"Фид 2 готов: {OUTPUT_FEED_HOMEPAGE}, товаров {total_home} в {len(home_products)} категориях")
             else:
