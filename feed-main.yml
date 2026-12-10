@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<yml_catalog date="2026-12-10 20:53">
+<yml_catalog date="2026-12-10 21:33">
   <shop>
     <name>MAKI</name>
     <company>Цветочный салон</company>
@@ -20,6 +20,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-gerber/buket-iz-gerberpesochnyy-sharm/</url>
         <categoryId>1</categoryId>
+        <collectionId>sbornye</collectionId>
         <description>Гербера мини — 9 шт.
 Стифа — 2 шт.
 Фистация — 2 шт.
@@ -35,6 +36,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/buket-iz-kustovyh-hrizantem/buket-iz-kustovyh-hrizantem-s-asparagusom/</url>
         <categoryId>1</categoryId>
+        <collectionId>hits</collectionId>
         <description>Хризантема кустовая — 3 шт.
 Аспарагус — 1 шт.
 Оформление №1 — 1 шт.</description>
@@ -49,6 +51,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/bukety/sbornye-bukety/sbornyy-buket-rubinovyy-sonet/</url>
         <categoryId>1</categoryId>
+        <collectionId>sbornye</collectionId>
         <description>Гвоздика одиночная — 3 шт.
 Хризантема Santini — 2 шт.
 Амариллис — 1 шт.
@@ -78,6 +81,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-gerber/buket-iz-7-purpurnyh-gerber-pomponi-s-evkaliptom/</url>
         <categoryId>1</categoryId>
+        <collectionId>hits</collectionId>
         <description>Гербера Помпони — 7 шт.
 Зелень — 1 шт.
 Оформление №11 — 1 шт.</description>
@@ -92,6 +96,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-alstromeriy-concorde-ru/</url>
         <categoryId>2</categoryId>
+        <collectionId>ohapki</collectionId>
         <description>Охапка из 15 альстромерий — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_4804.JPG</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_4827.JPG</picture>
@@ -103,6 +108,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nutana/</url>
         <categoryId>2</categoryId>
+        <collectionId>ohapki</collectionId>
         <description>Охапка из 5 нутанов — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6779.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6781.jpg</picture>
@@ -114,6 +120,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nezhno-rozovyh-ranunkulyusov/</url>
         <categoryId>2</categoryId>
+        <collectionId>ohapki</collectionId>
         <description>Охапка из 7 ранункулюсов — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/29/IMG_2633.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/29/IMG_2635.jpg</picture>
@@ -125,6 +132,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-kustovyh-roz-fireworks/</url>
         <categoryId>2</categoryId>
+        <collectionId>ohapki</collectionId>
         <description>Охапка из 5 кустовых роз — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_0782.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_0784.jpg</picture>
@@ -136,6 +144,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-kustovyh-hrizantem-santini-ru-4/</url>
         <categoryId>2</categoryId>
+        <collectionId>ohapki</collectionId>
         <description>Охапка из 15 кустовых хризантем Santini — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6801.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6803.jpg</picture>
@@ -147,6 +156,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-15-pionovidnyh-roz-candlelight-v-oformlenii/</url>
         <categoryId>3</categoryId>
+        <collectionId>rozy</collectionId>
         <description>15 пионовидных роз АКЦИЯ — 1 шт.
 Оформление №11 — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/31/IMG_7694.jpg</picture>
@@ -160,6 +170,8 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-5-francuzskih-nezhno-rozovyh-roz/</url>
         <categoryId>3</categoryId>
+        <collectionId>hits</collectionId>
+        <collectionId>rozy</collectionId>
         <description>Роза вывернутая — 5 шт.
 Оформление №11 — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_6740.jpg</picture>
@@ -173,6 +185,8 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-9-roz-full-monty-s-evkaliptom/</url>
         <categoryId>3</categoryId>
+        <collectionId>hits</collectionId>
+        <collectionId>rozy</collectionId>
         <description>9 классических роз — 1 шт.
 Зелень — 1 шт.
 Оформление №11 — 1 шт.</description>
@@ -187,6 +201,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-15-roz-hermosa-v-oformlenii/</url>
         <categoryId>3</categoryId>
+        <collectionId>rozy</collectionId>
         <description>15 классических роз 50 см. АКЦИЯ — 1 шт.
 Оформление №11 — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/24/IMG_6267.jpg</picture>
@@ -200,6 +215,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-21-rozy-silantoi-s-evkaliptom/</url>
         <categoryId>3</categoryId>
+        <collectionId>rozy</collectionId>
         <description>21 классическая роза 50 см. АКЦИЯ — 1 шт.
 Эвкалипт Синерия — 1 шт.
 Оформление №1 — 1 шт.</description>
@@ -214,6 +230,8 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-5-pionovidnyh-roz-pink-expression-s-evkaliptom/</url>
         <categoryId>3</categoryId>
+        <collectionId>hits</collectionId>
+        <collectionId>rozy</collectionId>
         <description>Роза пионовидная — 5 шт.
 Зелень — 1 шт.
 Оформление №8 — 1 шт.</description>
@@ -228,6 +246,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-25-roz-mondial-s-evkaliptom/</url>
         <categoryId>3</categoryId>
+        <collectionId>rozy</collectionId>
         <description>25 классических роз 50 см. АКЦИЯ — 1 шт.
 Эвкалипт Синерия — 1 шт.
 Оформление №1 — 1 шт.</description>
@@ -242,6 +261,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-15-pionovidnyh-roz-princess-crown-v-oformlenii/</url>
         <categoryId>3</categoryId>
+        <collectionId>rozy</collectionId>
         <description>15 пионовидных роз АКЦИЯ — 1 шт.
 Оформление №11 — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_6881.jpg</picture>
@@ -255,6 +275,8 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-5-francuzskih-alyh-roz/</url>
         <categoryId>3</categoryId>
+        <collectionId>hits</collectionId>
+        <collectionId>rozy</collectionId>
         <description>Вывернутая роза — 5 шт.
 Оформление №11 — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_6934.jpg</picture>
@@ -268,6 +290,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-15-roz-pink-mondial-v-oformlenii/</url>
         <categoryId>3</categoryId>
+        <collectionId>rozy</collectionId>
         <description>15 классических роз 50 см. АКЦИЯ — 1 шт.
 Оформление №11 — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_2886.jpg</picture>
@@ -281,6 +304,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-15-roz-nina-s-evkaliptom/</url>
         <categoryId>3</categoryId>
+        <collectionId>rozy</collectionId>
         <description>15 классических роз 50 см. АКЦИЯ — 1 шт.
 Эвкалипт Синерия — 1 шт.
 Оформление №11 — 1 шт.</description>
@@ -295,6 +319,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-15-roz-sorta-playa-blanca-v-oformlenii/</url>
         <categoryId>3</categoryId>
+        <collectionId>rozy</collectionId>
         <description>15 пионовидных роз АКЦИЯ — 1 шт.
 Оформление №11 — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/21/IMG_9306.jpg</picture>
@@ -310,6 +335,8 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-5-francuzskih-ognennyh-roz/</url>
         <categoryId>3</categoryId>
+        <collectionId>hits</collectionId>
+        <collectionId>rozy</collectionId>
         <description>Вывернутая роза — 5 шт.
 Оформление №11 — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/31/IMG_5598.jpg</picture>
@@ -323,6 +350,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-15-roz-esperance-v-oformlenii/</url>
         <categoryId>3</categoryId>
+        <collectionId>rozy</collectionId>
         <description>15 классических роз 50 см. АКЦИЯ — 1 шт.
 Оформление №11 — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/31/IMG_6334.jpg</picture>
@@ -336,6 +364,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-roz/buket-iz-15-pionovidnyh-roz-priscilla-v-oformlenii/</url>
         <categoryId>3</categoryId>
+        <collectionId>rozy</collectionId>
         <description>15 пионовидных роз АКЦИЯ — 1 шт.
 Оформление №11 — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_7695_lj90-qi.jpg</picture>
@@ -349,6 +378,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-hrizantem/buket-iz-3-odinochnyh-hrizantem-bigoudi-purple-s-evkaliptom/</url>
         <categoryId>4</categoryId>
+        <collectionId>hits</collectionId>
         <description>Хризантема Бигуди — 3 шт.
 Зелень — 1 шт.
 Оформление №11 — 1 шт.</description>
@@ -394,6 +424,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/bukety/zimnie/novogodniy-buket-prirodnyy/</url>
         <categoryId>4</categoryId>
+        <collectionId>sbornye</collectionId>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/15/novogodnij-buket-prirodnyj_3.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/15/novogodnij-buket-prirodnyj_2.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/15/novogodnij-buket-prirodnyj.jpg</picture>
@@ -404,6 +435,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/bukety/sbornye-bukety/sbornyy-buket-notki-schastya/</url>
         <categoryId>4</categoryId>
+        <collectionId>sbornye</collectionId>
         <description>Ранункулюс Premium — 1 шт.
 Эустома кружевная — 3 шт.
 Роза пионовидная — 3 шт.
@@ -514,6 +546,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/buket-iz-kustovyh-hrizantem/buket-iz-9-lavandovyh-kustovyh-hrizantem-santini/</url>
         <categoryId>4</categoryId>
+        <collectionId>sbornye</collectionId>
         <description>Хризантема Santini — 9 шт.
 Оформление №1 — 1 шт.</description>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/24/IMG_9977.jpg</picture>
@@ -527,6 +560,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/bukety/sbornye-bukety/sbornyy-buket-teatr-teney/</url>
         <categoryId>4</categoryId>
+        <collectionId>sbornye</collectionId>
         <description>Роза вывернутая — 5 шт.
 Хризантема кустовая — 3 шт.
 Эустома кружевная — 5 шт.
@@ -542,6 +576,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/bukety/sbornye-bukety/sbornyy-buket-zefirnoe-chudo/</url>
         <categoryId>4</categoryId>
+        <collectionId>sbornye</collectionId>
         <description>Ранункулюс — 3 шт.
 Вывернутая роза — 1 шт.
 Хризантема кустовая — 1 шт.
@@ -572,6 +607,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/cvety/bukety-iz-alstromeriy/monobuket-iz-5-sirenevyh-alstromeriy/</url>
         <categoryId>4</categoryId>
+        <collectionId>hits</collectionId>
         <description>Альстромерия — 5 шт.
 Фистация — 2 шт.
 Оформление №1 — 1 шт.</description>
@@ -600,6 +636,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/bukety/sbornye-bukety/sbornyy-buket-bagrovyy-akkord/</url>
         <categoryId>4</categoryId>
+        <collectionId>sbornye</collectionId>
         <description>Амариллис — 2 шт.
 Гербера мини — 3 шт.
 Аспарагус стабилизированный — 1 шт.
@@ -616,6 +653,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/bukety/duobukety/buket-iz-kustovyh-hrizantem-i-romashek-letniy-shleyf/</url>
         <categoryId>4</categoryId>
+        <collectionId>sbornye</collectionId>
         <description>Хризантема кустовая — 5 шт.
 Матрикария — 4 шт.
 Оформление №1 — 1 шт.</description>
@@ -630,6 +668,7 @@
         <currencyId>RUR</currencyId>
         <url>https://maki-tomsk.ru/bukety/sbornye-bukety/sbornyy-buket-kremovyy-barhat/</url>
         <categoryId>4</categoryId>
+        <collectionId>sbornye</collectionId>
         <description>Гербера мини — 7 шт.
 Гвоздика одиночная — 6 шт.
 Хризантема кустовая — 4 шт.
@@ -641,5 +680,31 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/31/IMG_9208.jpg</picture>
       </offer>
     </offers>
+    <collections>
+      <collection id="hits">
+        <url>https://maki-tomsk.ru/bukety-do-2000/</url>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/20/IMG_6923.jpg</picture>
+        <name>Букеты до 2000 рублей в Томске</name>
+        <description>Свежие комплименты и букеты до 2000 ₽ с бесплатной доставкой по Томску от 1500 ₽.</description>
+      </collection>
+      <collection id="ohapki">
+        <url>https://maki-tomsk.ru/cvety-ohapkoy/</url>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_4568.jpg</picture>
+        <name>Цветы охапкой и монобукеты в Томске</name>
+        <description>Свежие монобукеты и охапки цветов с фото перед отправкой курьера.</description>
+      </collection>
+      <collection id="rozy">
+        <url>https://maki-tomsk.ru/rozy/</url>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/14/buket-iz-15-pionovidnyh-roz-mandarin-x-pression-v-oformenii__1_.jpeg</picture>
+        <name>Букеты из свежих роз в Томске</name>
+        <description>Монобукеты и кустовые розы в тёплой упаковке с доставкой от 2 часов.</description>
+      </collection>
+      <collection id="sbornye">
+        <url>https://maki-tomsk.ru/bukety/</url>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/9/buket-iz-beloj-gipsofily.jpg</picture>
+        <name>Сборные авторские букеты в Томске</name>
+        <description>Авторские сборные букеты от флористов салона MAKI с бесплатной доставкой от 1500 ₽.</description>
+      </collection>
+    </collections>
   </shop>
 </yml_catalog>
