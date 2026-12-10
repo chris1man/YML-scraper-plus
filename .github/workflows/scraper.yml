@@ -82,10 +82,8 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Обновление YML фида и страницы [skip ci]"
-          file_pattern: |
-            feed.yml
-            feed-main.yml
-            index.html
+          file_pattern: 'feed.yml feed-main.yml index.html'
+          disable_globbing: true
           commit_user_name: "github-actions[bot]"
           commit_user_email: "github-actions[bot]@users.noreply.github.com"
 
