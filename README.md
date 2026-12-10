@@ -1,102 +1,61 @@
 # YML Scraper Plus
 
-Скрипт для парсинга товаров и создания YML-фида для Яндекс.Маркета.
+Парсер товаров с сайта на CS-Cart (`maki-tomsk.ru`). За один прогон создаёт **два** YML-фида и страницу статистики:
 
-## 🚀 Быстрый старт
+| Файл | Источник товаров | Категории |
+|---|---|---|
+| `feed.yml` | спецстраница `CATEGORY_URL` (по умолчанию `/yml/`) — как в прежней версии | из структуры страницы `/yml/` |
+| `feed-main.yml` | главная страница `HOMEPAGE_URL` (по умолчанию `https://maki-tomsk.ru/`) | из заголовков секций `.ty-mainbox-simple-title` |
+| `index.html` | — | дашборд со статистикой обоих фидов |
 
-### GitHub Actions (рекомендуется)
-1. Добавьте `CATEGORY_URL` в Repository secrets
-2. GitHub Actions автоматически запустится и опубликует YML на Pages
+Оба файла коммитятся ботом и публикуются на GitHub Pages:
+- `https://chris1man.github.io/YML-scraper-plus/feed.yml`
+- `https://chris1man.github.io/YML-scraper-plus/feed-main.yml`
 
-### Локальный запуск
+## Запуск
+
+### GitHub Actions (основной сценарий)
+
+Workflow `.github/workflows/scraper.yml` запускается каждые 20 минут, по ручному `workflow_dispatch` и при изменении `scraper.py`, `config.py`, `.env`, `requirements.txt`. В `secrets` достаточно `CATEGORY_URL`; остальное имеет значения по умолчанию.
+
+### Локально
+
 ```bash
 pip install -r requirements.txt
-python scraper.py  # С Playwright (полная версия)
-# или
-python scraper_requests_only.py  # Только requests (быстрее)
+playwright install chromium   # только для fallback-загрузки через браузер
+python scraper.py             # создаёт feed.yml, feed-main.yml и index.html в корне
 ```
 
-## Быстрый старт
+Без `CATEGORY_URL` скрипт не запустится. `HOMEPAGE_URL` можно задать пустым, если второй фид не нужен.
 
-### 1. Установка зависимостей
+## Настройка
 
-```bash
-pip install -r requirements.txt
-```
+Все параметры читаются из env / `.env`, править константы в `scraper.py` не нужно. Полный список — в `.env.example` и `config.py`. Основные:
 
-### 2. Настройка
+| Переменная | По умолчанию | Назначение |
+|---|---|---|
+| `CATEGORY_URL` | — (обязательно) | страница со списком товаров для `feed.yml` |
+| `HOMEPAGE_URL` | `https://maki-tomsk.ru/` | главная страница для `feed-main.yml` |
+| `OUTPUT_FEED_YML` | `feed.yml` | имя основного фида |
+| `OUTPUT_FEED_HOMEPAGE` | `feed-main.yml` | имя фида с главной |
+| `SHOP_NAME`, `SHOP_COMPANY`, `SHOP_URL` | `MAKI`, `Цветочный салон`, `https://maki-tomsk.ru` | метаданные `<shop>`; прописаны в workflow и `.env.example` |
+| `SELECTOR_PRODUCT_LINKS`, `SELECTOR_NEXT_PAGE` | `li.item a`, `a.ty-pagination__next` | ссылки/пагинация на странице `/yml/` |
+| `SELECTOR_HOME_SECTIONS`, `SELECTOR_HOME_TITLE`, `SELECTOR_HOME_PRODUCT_LINKS` | `.ty-mainbox-simple-container`, `.ty-mainbox-simple-title`, `a.product-title` | секции и товары на главной |
+| `SELECTOR_TITLE`, `SELECTOR_PRICE`, `SELECTOR_DESCRIPTION`, `SELECTOR_IMAGES` | селекторы CS-Cart | парсинг страницы товара (цены, состав, фото) |
 
-В файле `scraper.py` измените настройки под ваш сайт:
+Товары, встречающиеся в нескольких секциях главной, попадают только в первую секцию.
 
-```python
-# Настройки (ИЗМЕНИТЕ ПОД ВАШ САЙТ)
-CATEGORY_URL = "https://example.com/category"  # URL категории с товарами
-SHOP_NAME = "My Shop"
-SHOP_COMPANY = "My Company"
-SHOP_URL = "https://example.com"
-```
-
-### 3. Настройка селекторов CSS
-
-Откройте `scraper.py` и измените селекторы под ваш сайт:
-
-```python
-SELECTORS = {
-    "product_links": "a.product-link",  # Ссылки на товары
-    "next_page": "a.pagination-next",    # Ссылка на следующую страницу
-    "title": "h1.product-title",        # Название товара
-    "price": "span.price",              # Цена
-    "description": "div.description",   # Описание
-    "images": "img.product-image",      # Изображения
-    "article": "span.article",          # Артикул
-    "availability": "span.availability" # Наличие
-}
-```
-
-### 4. Запуск
-
-```bash
-python scraper.py
-```
-
-После выполнения будет создан файл `feed.yml`.
-
-## GitHub Actions
-
-Workflow автоматически:
-- Запускается каждый день в 00:00 UTC
-- Запускает скрапер
-- Коммитит обновленный `feed.yml`
-- Публикует файл на GitHub Pages
-
-### Настройка GitHub Pages
-
-1. Зайдите в Settings → Pages
-2. В разделе "Build and deployment" выберите "GitHub Actions"
-3. После первого запуска workflow, файл будет доступен по адресу:
-   `https://ВАШ_ЛОГИН.github.io/ИМЯ_РЕПОЗИТОРИЯ/feed.yml`
-
-### Ручной запуск
-
-В GitHub перейдите в Actions → Scraper YML Feed → Run workflow
-
-## Структура проекта
+## Структура
 
 ```
-├── scraper.py              # Основной скрипт скрапера
-├── requirements.txt        # Зависимости Python
-├── .github/
-│   └── workflows/
-│       └── scraper.yml     # GitHub Actions workflow
-└── feed.yml               # Сгенерированный YML файл (после запуска)
+scraper.py              # два фида + дашборд; точка входа
+config.py               # все настройки из env
+scraper/                # устаревшая копия, не использовать
+.github/workflows/      # CI: scrape → commit → Pages
+.env.example            # шаблон конфигурации
+feed.yml                # генерируемый фид с /yml/
+feed-main.yml           # генерируемый фид с главной страницы
+index.html              # генерируемый дашборд
 ```
 
-## Основные функции
-
-- `get_products_list()` - получение списка товаров с пагинацией
-- `parse_product(url)` - парсинг отдельного товара
-- `build_yml(data)` - создание YML файла
-- Автоматические повторные попытки при ошибках (до 3 раз)
-- Поддержка пагинации
-- Сохранение ссылок на изображения (без скачивания)
-- Логирование процесса
+Генерируемые файлы не править руками — следующий прогон их перезапишет. Если парсинг главной страницы не дал товаров, `feed-main.yml` остаётся от предыдущего успешного прогона.

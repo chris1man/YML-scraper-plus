@@ -45,3 +45,23 @@ SELECTOR_ARTICLE = os.environ.get("SELECTOR_ARTICLE", "")
 
 # Наличие (если есть на сайте, укажите селектор)
 SELECTOR_AVAILABILITY = os.environ.get("SELECTOR_AVAILABILITY", "")
+
+# ===== ВТОРОЙ ФИД: ТОВАРЫ С ГЛАВНОЙ СТРАНИЦЫ =====
+# URL главной страницы; если пусто — второй фид не создаётся
+HOMEPAGE_URL = os.environ.get("HOMEPAGE_URL", "https://maki-tomsk.ru/")
+
+# Имена выходных файлов (публикуются на Pages рядом друг с другом)
+OUTPUT_FEED_YML = os.environ.get("OUTPUT_FEED_YML", "feed.yml")
+OUTPUT_FEED_HOMEPAGE = os.environ.get("OUTPUT_FEED_HOMEPAGE", "feed-main.yml")
+
+# Селекторы секций на главной странице CS-Cart:
+# контейнер секции → заголовок категории → ссылки на товары
+SELECTOR_HOME_SECTIONS = os.environ.get(
+    "SELECTOR_HOME_SECTIONS", ".ty-mainbox-simple-container"
+)
+SELECTOR_HOME_TITLE = os.environ.get(
+    "SELECTOR_HOME_TITLE", ".ty-mainbox-simple-title"
+)
+SELECTOR_HOME_PRODUCT_LINKS = os.environ.get(
+    "SELECTOR_HOME_PRODUCT_LINKS", "a.product-title"
+)

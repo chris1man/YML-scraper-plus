@@ -41,6 +41,9 @@ jobs:
         run: python scraper.py
         env:
           CATEGORY_URL: ${{ secrets.CATEGORY_URL }}
+          SHOP_NAME: MAKI
+          SHOP_COMPANY: Цветочный салон
+          SHOP_URL: https://maki-tomsk.ru
 
       - name: Проверка наличия файлов
         run: |
@@ -58,6 +61,12 @@ jobs:
             echo "index.html не найден"
             exit 1
           fi
+          if [ -f "feed-main.yml" ]; then
+            echo "feed-main.yml создан успешно"
+            ls -la feed-main.yml
+          else
+            echo "WARNING: feed-main.yml не создан — основной фид feed.yml это не затрагивает"
+          fi
 
       - name: Загрузка artifact для Pages
         uses: actions/upload-artifact@v4
@@ -65,6 +74,7 @@ jobs:
           name: yml-feed
           path: |
             feed.yml
+            feed-main.yml
             index.html
           retention-days: 1
 
@@ -74,6 +84,7 @@ jobs:
           commit_message: "Обновление YML фида и страницы [skip ci]"
           file_pattern: |
             feed.yml
+            feed-main.yml
             index.html
           commit_user_name: "github-actions[bot]"
           commit_user_email: "github-actions[bot]@users.noreply.github.com"
@@ -113,6 +124,11 @@ jobs:
           else
             echo "Создание пустого feed.yml"
             echo '<?xml version="1.0" encoding="utf-8"?><yml_catalog></yml_catalog>' > ./public/feed.yml
+          fi
+          if [ -f "feed-main.yml" ]; then
+            cp feed-main.yml ./public/
+            echo "feed-main.yml успешно скопирован в public/"
+            ls -la feed-main.yml
           fi
           if [ -f "index.html" ]; then
             cp index.html ./public/

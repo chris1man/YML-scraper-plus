@@ -11,10 +11,12 @@ load_dotenv()  # Загружаем переменные из .env файла
 
 from config import (
     CATEGORY_URL, SHOP_NAME, SHOP_COMPANY, SHOP_URL,
+    HOMEPAGE_URL, OUTPUT_FEED_YML, OUTPUT_FEED_HOMEPAGE,
     USER_AGENT, SITEMAP_URL,
     SELECTOR_PRODUCT_LINKS, SELECTOR_NEXT_PAGE,
     SELECTOR_TITLE, SELECTOR_PRICE, SELECTOR_DESCRIPTION,
-    SELECTOR_IMAGES, SELECTOR_ARTICLE, SELECTOR_AVAILABILITY
+    SELECTOR_IMAGES, SELECTOR_ARTICLE, SELECTOR_AVAILABILITY,
+    SELECTOR_HOME_SECTIONS, SELECTOR_HOME_TITLE, SELECTOR_HOME_PRODUCT_LINKS
 )
 import requests
 from bs4 import BeautifulSoup
@@ -42,6 +44,13 @@ SELECTORS = {
     "images": SELECTOR_IMAGES,
     "article": SELECTOR_ARTICLE,
     "availability": SELECTOR_AVAILABILITY,
+}
+
+# Селекторы для второго фида (товары по секциям главной страницы)
+HOME_SELECTORS = {
+    "sections": SELECTOR_HOME_SECTIONS,
+    "title": SELECTOR_HOME_TITLE,
+    "product_links": SELECTOR_HOME_PRODUCT_LINKS,
 }
 
 
@@ -349,6 +358,84 @@ def get_products_with_categories(category_url: str) -> Dict[str, List[str]]:
     return categories
 
 
+def get_products_from_homepage(homepage_url: str) -> Dict[str, List[str]]:
+    """
+    Собирает ссылки на товары по секциям главной страницы CS-Cart.
+    Секция .ty-mainbox-simple-container → заголовок категории → a.product-title.
+    Товар, который встречается в нескольких секциях, попадает только в первую.
+    """
+    logger.info(f"Извлечение товаров с главной страницы: {homepage_url}")
+
+    page_html = make_request(homepage_url)
+    if not page_html:
+        logger.info("Главная страница через requests не загрузилась, пробуем браузер...")
+        page_html = get_page_html_via_browser(homepage_url)
+    if not page_html:
+        logger.error("Не удалось загрузить главную страницу ни одним способом")
+        return {}
+
+    soup = BeautifulSoup(page_html, 'html.parser')
+    categories: Dict[str, List[str]] = {}
+    seen_urls = set()
+
+    for section in soup.select(HOME_SELECTORS["sections"]):
+        title_elem = section.select_one(HOME_SELECTORS["title"])
+        if not title_elem:
+            continue
+        cat_name = html.unescape(title_elem.get_text(strip=True))
+        if not cat_name:
+            continue
+
+        urls = []
+        for link in section.select(HOME_SELECTORS["product_links"]):
+            href = link.get('href')
+            if not href:
+                continue
+            full_url = urljoin(homepage_url, href)
+            if full_url in seen_urls:
+                continue
+            seen_urls.add(full_url)
+            urls.append(full_url)
+
+        if urls:
+            categories[cat_name] = urls
+            logger.info(f"Секция «{cat_name}»: товаров {len(urls)}")
+
+    total = sum(len(v) for v in categories.values())
+    logger.info(f"С главной страницы получено категорий: {len(categories)}, товаров: {total}")
+    return categories
+
+
+def collect_products(categories: Dict[str, List]) -> Dict[str, List[Dict]]:
+    """
+    Парсит товары по ссылкам; используется обоими фидами.
+    Элементом списка может быть URL или уже готовый словарь товара (тестовые данные).
+    """
+    products_by_category: Dict[str, List[Dict]] = {}
+    total_count = sum(len(urls) for urls in categories.values())
+    current = 0
+
+    for cat_name, urls in categories.items():
+        category_products = []
+
+        if urls and isinstance(urls[0], dict):
+            category_products = urls
+            logger.info(f"Используем готовые данные для категории '{cat_name}': {len(urls)} товаров")
+        else:
+            for url in urls:
+                current += 1
+                logger.info(f"Товар {current}/{total_count} [{cat_name}]")
+                product_data = parse_product(url)
+                if product_data:
+                    category_products.append(product_data)
+                time.sleep(1)
+
+        if category_products:
+            products_by_category[cat_name] = category_products
+
+    return products_by_category
+
+
 def parse_product(url: str) -> Optional[Dict]:
     """
     Парсит страницу товара и извлекает данные
@@ -583,6 +670,9 @@ def generate_index_html(output_file: str = "index.html"):
         .stat p { margin: 5px 0; color: #666; }
         .loading { text-align: center; color: #999; }
         .error { color: red; }
+        .feed-block { margin-bottom: 30px; }
+        .feed-title { margin-bottom: 5px; }
+        .feed-title a { color: #007bff; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -592,38 +682,44 @@ def generate_index_html(output_file: str = "index.html"):
     </div>
 
     <script>
-        async function loadStats() {
+        async function loadFeedStats(url, title) {
             try {
-                const response = await fetch('feed.yml');
-                if (!response.ok) throw new Error('Не удалось загрузить feed.yml');
-                const xmlText = await response.text();
-                const parser = new DOMParser();
-                const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Не удалось загрузить ' + url);
+                const xmlDoc = new DOMParser().parseFromString(await response.text(), 'text/xml');
+                if (xmlDoc.querySelector('parsererror')) throw new Error('Ошибка XML в ' + url);
                 const ymlCatalog = xmlDoc.querySelector('yml_catalog');
-                const date = ymlCatalog ? ymlCatalog.getAttribute('date') : 'Неизвестно';
-                const categories = xmlDoc.querySelectorAll('category').length;
-                const offers = xmlDoc.querySelectorAll('offer').length;
-
-                document.getElementById('stats').innerHTML = `
-                    <div class="stats">
-                        <div class="stat">
-                            <h2>${offers}</h2>
-                            <p>Товаров</p>
-                        </div>
-                        <div class="stat">
-                            <h2>${categories}</h2>
-                            <p>Категорий</p>
-                        </div>
-                        <div class="stat">
-                            <h2>${date}</h2>
-                            <p>Последнее обновление</p>
-                        </div>
-                    </div>
-                `;
+                return {
+                    title: title, url: url,
+                    date: ymlCatalog ? (ymlCatalog.getAttribute('date') || 'Неизвестно') : 'Неизвестно',
+                    categories: xmlDoc.querySelectorAll('category').length,
+                    offers: xmlDoc.querySelectorAll('offer').length
+                };
             } catch (error) {
-                document.getElementById('stats').innerHTML = '<p class="error">Ошибка загрузки данных: ' + error.message + '</p>';
+                return { title: title, url: url, error: error.message };
             }
+        }
+
+        async function loadStats() {
+            const feeds = [
+                { url: 'feed.yml', title: 'Фид с /yml/' },
+                { url: 'feed-main.yml', title: 'Фид с главной страницы' }
+            ];
+            const stats = await Promise.all(feeds.map(f => loadFeedStats(f.url)));
+            const container = document.getElementById('stats');
+            container.className = '';
+            container.innerHTML = stats.map(s => {
+                const heading = '<h3 class="feed-title"><a href="' + s.url + '">' + s.title + '</a> (<code>' + s.url + '</code>)</h3>';
+                if (s.error) {
+                    return '<div class="feed-block">' + heading + '<p class="error">Ошибка загрузки: ' + s.error + '</p></div>';
+                }
+                return '<div class="feed-block">' + heading +
+                    '<div class="stats">' +
+                        '<div class="stat"><h2>' + s.offers + '</h2><p>Товаров</p></div>' +
+                        '<div class="stat"><h2>' + s.categories + '</h2><p>Категорий</p></div>' +
+                        '<div class="stat"><h2>' + s.date + '</h2><p>Последнее обновление</p></div>' +
+                    '</div></div>';
+            }).join('');
         }
 
         loadStats();
@@ -638,12 +734,16 @@ def generate_index_html(output_file: str = "index.html"):
 
 def main():
     """
-    Основная функция выполнения скрипта
+    Основная функция выполнения скрипта.
+
+    Создаёт два фида:
+      1) feed.yml       — как раньше, товары со спецстраницы /yml/;
+      2) feed-main.yml  — товары по секциям главной страницы.
     """
     logger.info("=== Запуск скрапера ===")
 
-    # Шаг 1: Получаем список всех товаров, сгруппированных по категориям
-    logger.info("Шаг 1: Получение списка товаров с категориями...")
+    # ===== ФИД 1: спецстраница /yml/ (прежнее поведение) =====
+    logger.info("Фид 1: получение списка товаров с /yml/ ...")
 
     if not CATEGORY_URL:
         logger.error("CATEGORY_URL не задан!")
@@ -664,48 +764,34 @@ def main():
             ]
         }
 
-    # Шаг 2: Парсим каждый товар
-    logger.info("Шаг 2: Парсинг товаров...")
-    products_by_category = {}
-
-    total_count = sum(len(urls) for urls in categories.values())
-    current = 0
-
-    for cat_name, urls in categories.items():
-        category_products = []
-
-        # Проверяем, являются ли элементы уже готовыми товарами или URL
-        if urls and isinstance(urls[0], dict):
-            # Уже готовые товары (тестовые данные)
-            category_products = urls
-            logger.info(f"Используем готовые данные для категории '{cat_name}': {len(urls)} товаров")
-        else:
-            # URL-ы, нужно парсить
-            for url in urls:
-                current += 1
-                logger.info(f"Товар {current}/{total_count} [{cat_name}]")
-                product_data = parse_product(url)
-                if product_data:
-                    category_products.append(product_data)
-                time.sleep(1)
-
-        if category_products:
-            products_by_category[cat_name] = category_products
-
-    # Шаг 3: Формируем YML файл
-    logger.info("Шаг 3: Создание YML файла...")
+    products_by_category = collect_products(categories)
     if products_by_category:
-        build_yml(products_by_category)
+        build_yml(products_by_category, OUTPUT_FEED_YML)
         total_parsed = sum(len(v) for v in products_by_category.values())
-        logger.info(f"Готово! Спарсено товаров: {total_parsed} в {len(products_by_category)} категориях")
-
-        # Шаг 4: Генерируем HTML страницу
-        logger.info("Шаг 4: Создание HTML страницы...")
-        generate_index_html()
+        logger.info(f"Фид 1 готов: {OUTPUT_FEED_YML}, товаров {total_parsed} в {len(products_by_category)} категориях")
     else:
-        logger.warning("Нет данных для создания YML файла")
-        # Создаём базовую HTML страницу с сообщением об ошибке
-        generate_index_html()
+        logger.warning(f"Нет данных для создания {OUTPUT_FEED_YML}")
+
+    # ===== ФИД 2: главная страница =====
+    if HOMEPAGE_URL:
+        logger.info(f"Фид 2: получение товаров с главной страницы {HOMEPAGE_URL} ...")
+        home_categories = get_products_from_homepage(HOMEPAGE_URL)
+
+        if home_categories:
+            home_products = collect_products(home_categories)
+            if home_products:
+                build_yml(home_products, OUTPUT_FEED_HOMEPAGE)
+                total_home = sum(len(v) for v in home_products.values())
+                logger.info(f"Фид 2 готов: {OUTPUT_FEED_HOMEPAGE}, товаров {total_home} в {len(home_products)} категориях")
+            else:
+                logger.warning(f"С главной страницы не спарсено ни одного товара — {OUTPUT_FEED_HOMEPAGE} не перезаписан")
+        else:
+            logger.warning(f"Секции с товарами на главной не найдены — {OUTPUT_FEED_HOMEPAGE} не перезаписан")
+    else:
+        logger.info("HOMEPAGE_URL не задан — второй фид пропущен")
+
+    # Статистика показывает оба фида (если второй ещё не создан — покажет ошибку загрузки)
+    generate_index_html()
 
     logger.info("=== Скрапер завершил работу ===")
 
