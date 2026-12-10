@@ -14,6 +14,9 @@
         .stat p { margin: 5px 0; color: #666; }
         .loading { text-align: center; color: #999; }
         .error { color: red; }
+        .feed-block { margin-bottom: 30px; }
+        .feed-title { margin-bottom: 5px; }
+        .feed-title a { color: #007bff; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -23,38 +26,44 @@
     </div>
 
     <script>
-        async function loadStats() {
+        async function loadFeedStats(url, title) {
             try {
-                const response = await fetch('feed.yml');
-                if (!response.ok) throw new Error('Не удалось загрузить feed.yml');
-                const xmlText = await response.text();
-                const parser = new DOMParser();
-                const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Не удалось загрузить ' + url);
+                const xmlDoc = new DOMParser().parseFromString(await response.text(), 'text/xml');
+                if (xmlDoc.querySelector('parsererror')) throw new Error('Ошибка XML в ' + url);
                 const ymlCatalog = xmlDoc.querySelector('yml_catalog');
-                const date = ymlCatalog ? ymlCatalog.getAttribute('date') : 'Неизвестно';
-                const categories = xmlDoc.querySelectorAll('category').length;
-                const offers = xmlDoc.querySelectorAll('offer').length;
-
-                document.getElementById('stats').innerHTML = `
-                    <div class="stats">
-                        <div class="stat">
-                            <h2>${offers}</h2>
-                            <p>Товаров</p>
-                        </div>
-                        <div class="stat">
-                            <h2>${categories}</h2>
-                            <p>Категорий</p>
-                        </div>
-                        <div class="stat">
-                            <h2>${date}</h2>
-                            <p>Последнее обновление</p>
-                        </div>
-                    </div>
-                `;
+                return {
+                    title: title, url: url,
+                    date: ymlCatalog ? (ymlCatalog.getAttribute('date') || 'Неизвестно') : 'Неизвестно',
+                    categories: xmlDoc.querySelectorAll('category').length,
+                    offers: xmlDoc.querySelectorAll('offer').length
+                };
             } catch (error) {
-                document.getElementById('stats').innerHTML = '<p class="error">Ошибка загрузки данных: ' + error.message + '</p>';
+                return { title: title, url: url, error: error.message };
             }
+        }
+
+        async function loadStats() {
+            const feeds = [
+                { url: 'feed.yml', title: 'Фид с /yml/' },
+                { url: 'feed-main.yml', title: 'Фид с главной страницы' }
+            ];
+            const stats = await Promise.all(feeds.map(f => loadFeedStats(f.url)));
+            const container = document.getElementById('stats');
+            container.className = '';
+            container.innerHTML = stats.map(s => {
+                const heading = '<h3 class="feed-title"><a href="' + s.url + '">' + s.title + '</a> (<code>' + s.url + '</code>)</h3>';
+                if (s.error) {
+                    return '<div class="feed-block">' + heading + '<p class="error">Ошибка загрузки: ' + s.error + '</p></div>';
+                }
+                return '<div class="feed-block">' + heading +
+                    '<div class="stats">' +
+                        '<div class="stat"><h2>' + s.offers + '</h2><p>Товаров</p></div>' +
+                        '<div class="stat"><h2>' + s.categories + '</h2><p>Категорий</p></div>' +
+                        '<div class="stat"><h2>' + s.date + '</h2><p>Последнее обновление</p></div>' +
+                    '</div></div>';
+            }).join('');
         }
 
         loadStats();
