@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<yml_catalog date="2026-12-14 17:02">
+<yml_catalog date="2026-12-15 14:45">
   <shop>
     <name>MAKI</name>
     <company>Цветочный салон</company>
@@ -141,15 +141,15 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6780.jpg</picture>
       </offer>
       <offer id="11" available="true">
-        <name>Охапка нежно-розовых ранункулюсов</name>
-        <price>3650</price>
+        <name>Охапка гортензий Verena White</name>
+        <price>2850</price>
         <currencyId>RUR</currencyId>
-        <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nezhno-rozovyh-ranunkulyusov/</url>
+        <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-gortenziy-verena-white/</url>
         <categoryId>2</categoryId>
-        <description>Охапка из 7 ранункулюсов — 1 шт.</description>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/29/IMG_2633.jpg</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/29/IMG_2635.jpg</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/29/IMG_2634.jpg</picture>
+        <description>Охапка из 5 гортензий Verena — 1 шт.</description>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_6481.JPG</picture>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_6479.JPG</picture>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_6480.JPG</picture>
       </offer>
       <offer id="12" available="true">
         <name>Охапка кустовых роз Fireworks</name>
@@ -163,15 +163,15 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_0783.jpg</picture>
       </offer>
       <offer id="13" available="true">
-        <name>Охапка кустовых хризантем Santini</name>
-        <price>2950</price>
+        <name>Охапка гортензий Verena Purple</name>
+        <price>2850</price>
         <currencyId>RUR</currencyId>
-        <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-kustovyh-hrizantem-santini-ru-4/</url>
+        <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-gortenziy-verena-purple/</url>
         <categoryId>2</categoryId>
-        <description>Охапка из 15 кустовых хризантем Santini — 1 шт.</description>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6801.jpg</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6803.jpg</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/30/IMG_6802.jpg</picture>
+        <description>Охапка из 5 гортензий Verena — 1 шт.</description>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_6492.JPG</picture>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_6495.JPG</picture>
+        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_6493.JPG</picture>
       </offer>
     </offers>
   </shop>
