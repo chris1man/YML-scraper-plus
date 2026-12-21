@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<yml_catalog date="2026-12-21 13:16">
+<yml_catalog date="2026-12-21 22:43">
   <shop>
     <name>MAKI</name>
     <company>Цветочный салон</company>
@@ -13,6 +13,28 @@
     </categories>
     <offers>
       <offer id="1" available="true">
+        <name>Новогодняя композиция &quot;Хрустальная сказка&quot;</name>
+        <price>1990</price>
+        <currencyId>RUR</currencyId>
+        <url>https://maki-tomsk.ru/kompozicii/interernye-kompozicii/novogodnyaya-kompoziciya-hrustalnaya-skazka/</url>
+        <categoryId>1</categoryId>
+        <picture>https://maki-tomsk.ru/images/detailed/32/IMG_2016.jpg</picture>
+        <picture>https://maki-tomsk.ru/images/detailed/32/IMG_2015.jpg</picture>
+        <picture>https://maki-tomsk.ru/images/detailed/32/IMG_2012.jpg</picture>
+        <picture>https://maki-tomsk.ru/images/detailed/32/IMG_2013.jpg</picture>
+      </offer>
+      <offer id="2" available="true">
+        <name>Новогодняя композиция &quot;Праздничная искорка&quot;</name>
+        <price>1990</price>
+        <currencyId>RUR</currencyId>
+        <url>https://maki-tomsk.ru/kompozicii/interernye-kompozicii/novogodnyaya-kompoziciya-prazdnichnaya-iskorka/</url>
+        <categoryId>1</categoryId>
+        <picture>https://maki-tomsk.ru/images/detailed/32/IMG_2021.jpg</picture>
+        <picture>https://maki-tomsk.ru/images/detailed/32/IMG_2011.jpg</picture>
+        <picture>https://maki-tomsk.ru/images/detailed/32/IMG_2009.jpg</picture>
+        <picture>https://maki-tomsk.ru/images/detailed/32/IMG_2010.jpg</picture>
+      </offer>
+      <offer id="3" available="true">
         <name>Охапка амариллиса</name>
         <price>6300</price>
         <currencyId>RUR</currencyId>
@@ -23,7 +45,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_1830.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_1829.jpg</picture>
       </offer>
-      <offer id="2" available="true">
+      <offer id="4" available="true">
         <name>Охапка амариллиса</name>
         <price>3690</price>
         <currencyId>RUR</currencyId>
@@ -34,7 +56,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_1827.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_1826.jpg</picture>
       </offer>
-      <offer id="3" available="true">
+      <offer id="5" available="true">
         <name>Охапка амариллиса</name>
         <price>2350</price>
         <currencyId>RUR</currencyId>
@@ -45,7 +67,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_1824.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_1823.jpg</picture>
       </offer>
-      <offer id="4" available="true">
+      <offer id="6" available="true">
         <name>Охапка илекса</name>
         <price>3850</price>
         <currencyId>RUR</currencyId>
@@ -56,7 +78,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_1836.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_1835.jpg</picture>
       </offer>
-      <offer id="5" available="true">
+      <offer id="7" available="true">
         <name>Охапка илекса</name>
         <price>2150</price>
         <currencyId>RUR</currencyId>
@@ -67,7 +89,7 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_1833_zajk-ja.jpg</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_1832_uuqf-4c.jpg</picture>
       </offer>
-      <offer id="6" available="true">
+      <offer id="8" available="true">
         <name>Роза кустовая оптом</name>
         <price>370</price>
         <currencyId>RUR</currencyId>
@@ -77,28 +99,6 @@
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_0328.PNG</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_0392.PNG</picture>
         <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/32/IMG_0393.PNG</picture>
-      </offer>
-      <offer id="7" available="true">
-        <name>Охапка нобилиса</name>
-        <price>3550</price>
-        <currencyId>RUR</currencyId>
-        <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nobilisa-ru/</url>
-        <categoryId>1</categoryId>
-        <description>Охапка из 5 веток нобилиса — 1 шт.</description>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_1593.JPG</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_1595.JPG</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_1576.JPG</picture>
-      </offer>
-      <offer id="8" available="true">
-        <name>Охапка нобилиса</name>
-        <price>1550</price>
-        <currencyId>RUR</currencyId>
-        <url>https://maki-tomsk.ru/cvety-ohapkoy/ohapka-nobilisa/</url>
-        <categoryId>1</categoryId>
-        <description>Охапка из 3 веток нобилиса — 1 шт.</description>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_1587.JPG</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_1591.JPG</picture>
-        <picture>https://cdn.maki-tomsk.ru/uploads/maki-tomsk.ru/detailed/28/IMG_1590.JPG</picture>
       </offer>
       <offer id="9" available="true">
         <name>Охапка илекса</name>
